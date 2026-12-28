@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OIG Journal</title>
+<meta name="claude:search" content="A magazine-style website for an MBA operations interest group, publishing operations and general-management stories with photos. Readers browse a lead story, the latest stories with read times, featured stories and sector categories, search, and open each story to read what happened, why it matters, the management lesson and an interview question. It looks like a modern blog or online magazine in navy, bright blue and orange with large photo cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0f1c);--soft:light-dark(#f2f5fb,#121a2c);--card:light-dark(#fff,#121a2c);--ink:light-dark(#0b1630,#e9eef8);--mut:light-dark(#536080,#a5b0c8);--line:light-dark(#e2e7f0,#25314b);--navy:#0b1f4b;--blue:light-dark(#1d5bff,#6d93ff);--bsoft:light-dark(#e8efff,#1a2850);--orange:#ff8a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0 0 .8em}a{color:var(--blue)}button,input{font:inherit;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.sec{padding-block:clamp(36px,5vw,64px)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(28px,3.6vw,40px)}.sh p{color:var(--mut);margin:6px 0 0}
+.lab{justify-self:start;width:fit-content;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;color:#fff;background:var(--c,#1d5bff)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mut);font-size:14px;align-items:center}
+.meta span+span::before{content:"·";margin-right:12px;opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px "Plus Jakarta Sans",sans-serif;flex:none}
+.brand i{width:40px;height:40px;border-radius:11px;background:var(--navy);display:grid;place-items:center;flex:none}
+.brand i img{width:30px;height:30px;object-fit:contain}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 14px;min-height:44px;flex:0 1 260px}
+.srch input{border:0;background:none;outline:0;font-size:16px;width:100%;min-height:42px}
+.srch svg{flex:none;width:18px;height:18px;color:var(--mut)}
+@media(max-width:820px){.top .wrap{flex-wrap:wrap;gap:6px 14px;padding-block:8px}.nav{order:3;flex-basis:100%}.srch{flex:1 1 160px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><i><img src="img/oig-logo.png" alt=""></i>OIG Journal</a>
+  <nav class="nav" aria-label="Sections"><a href="#latest">Latest</a><a href="#featured">Featured</a><a href="#categories">Categories</a><a href="#newsletter">Newsletter</a></nav>
+  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search stories" aria-label="Search stories"></label>
+</div></header>
+
+<style>
+.hero{padding-block:clamp(22px,3.5vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px}
+.lead{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(380px,52vh,540px);background:var(--navy);color:#fff;cursor:pointer;border:0;padding:0;text-align:left;display:flex}
+.lead img{position:absolute;inset:0}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,32,.05) 25%,rgba(5,12,32,.88))}
+.lead .in{position:relative;z-index:1;margin-top:auto;padding:clamp(20px,3vw,34px);display:grid;gap:12px}
+.lead h1{font-size:clamp(28px,3.8vw,46px);max-width:20ch}
+.lead p{color:#dbe3f5;max-width:60ch;margin:0;font-size:16.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lead .meta{color:#c9d4ee}
+.side{display:grid;gap:22px;grid-template-rows:auto 1fr 1fr}
+.side h2{font-size:15px;color:var(--mut);font-weight:700}
+.mini{display:grid;grid-template-columns:42% minmax(0,1fr);gap:16px;background:var(--soft);border-radius:22px;padding:12px;border:0;text-align:left;cursor:pointer;align-items:center}
+.mini .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.mini h3{font-size:clamp(17px,1.6vw,20px);margin:8px 0}
+.mini:hover h3,.card:hover h3,.feat:hover h3{color:var(--blue)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.side{grid-template-rows:none}}
+@media(max-width:480px){.mini{grid-template-columns:1fr}.mini .ph{aspect-ratio:16/9}}
+.sk{background:linear-gradient(90deg,var(--soft),var(--bsoft),var(--soft));background-size:200% 100%;animation:sh 1.3s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+</style>
+<section class="hero" aria-label="Top stories"><div class="wrap">
+  <button class="lead sk" id="lead" type="button" aria-label="Loading lead story"></button>
+  <div class="side"><h2>Top stories this month</h2><div id="side" style="display:contents"><div class="mini sk" style="min-height:150px"></div><div class="mini sk" style="min-height:150px"></div></div></div>
+</div></section>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;scrollbar-width:thin}
+.months{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:14px}
+.months button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;font-size:14.5px;font-weight:600;color:var(--mut);cursor:pointer}
+.months button.on{background:var(--blue);color:#fff}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;min-height:44px;font-size:14.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip b{font-weight:600;color:var(--mut);font-size:13px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.chip.on b{color:inherit;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:26px 22px}
+.card{display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.card .ph{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--soft)}
+.card .ph .lab{position:absolute;left:12px;top:12px}
+.card h3{font-size:21px;line-height:1.25;transition:color .15s}
+.card p{color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--mut)}
+.none{background:var(--soft);border-radius:22px;padding:34px 22px;text-align:center}
+.none p{color:var(--mut)}
+</style>
+<section class="sec" id="latest" style="padding-top:clamp(16px,2vw,28px)"><div class="wrap">
+  <div class="sh"><div><h2>Latest stories</h2><p id="count">Loading stories…</p></div></div>
+  <div class="months" id="months" role="group" aria-label="Filter by month"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by sector"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.nl{background:var(--navy);color:#fff}
+.nl .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,72px)}
+.nl h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.nl h2 em{font-style:normal;color:var(--orange)}
+.nl p{color:#cdd7ee;max-width:56ch;font-size:17px}
+.nl .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.nl .btn.o{background:var(--orange);color:#1a1205}
+.nl .btn.g{background:transparent;border:1.5px solid rgba(255,255,255,.4)}
+.issue{background:#13285e;border-radius:24px;padding:22px;display:grid;gap:10px}
+.issue small{color:#9fb3e0;font-weight:600;font-size:13px}
+.issue ol{margin:0;padding-left:20px;display:grid;gap:8px;color:#e6ecf9}
+.issue li::marker{color:var(--orange);font-weight:700}
+@media(max-width:820px){.nl .wrap{grid-template-columns:1fr}}
+</style>
+<section class="nl" id="newsletter"><div class="wrap">
+  <div>
+    <h2>Go deeper with <em>Throughput</em></h2>
+    <p>The OIG's monthly newsletter picks the stories that matter most for operations and general management, and works through the frameworks behind them. The November issue is out now.</p>
+    <div class="acts"><a class="btn o" href="https://claude.ai/artifact/EZt44hvcTffLcobk2JDCVm">Read the November issue</a><a class="btn g" href="https://claude.ai/artifact/SGXAmRzDfNQXzoTVR3gstr">Open the OIG Newsroom</a></div>
+  </div>
+  <div class="issue"><small>Latest headlines</small><ol id="issue"></ol></div>
+</div></section>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.feat{display:flex;flex-direction:column;background:var(--soft);border-radius:24px;overflow:hidden;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.feat .ph{aspect-ratio:16/10}
+.feat .in{padding:18px 20px 22px;display:grid;gap:10px}
+.feat h3{font-size:22px;line-height:1.22}
+.feat .ang{font-size:15px;color:var(--mut);margin:0;border-left:3px solid var(--orange);padding-left:12px}
+@media(max-width:900px){.feats{grid-template-columns:1fr}.feat{flex-direction:row}.feat .ph{flex:0 0 40%;aspect-ratio:auto;min-height:200px}}
+@media(max-width:560px){.feat{flex-direction:column}.feat .ph{aspect-ratio:16/10;min-height:0}}
+</style>
+<section class="sec" id="featured"><div class="wrap">
+  <div class="sh"><div><h2>Featured stories</h2><p>The stories the OIG team picked as this month's essentials, each with an interview angle.</p></div></div>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<style>
+#categories{background:var(--soft)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.cat{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;text-align:left;min-height:84px}
+.cat:hover{border-color:var(--c)}
+.cat i{flex:none;width:48px;height:48px;border-radius:14px;background:var(--c);display:grid;place-items:center}
+.cat svg{width:26px;height:26px}
+.cat b{display:block;font:700 16px/1.25 "Plus Jakarta Sans",sans-serif}
+.cat small{color:var(--mut);font-size:14px}
+.cat[disabled]{opacity:.5;cursor:default}
+</style>
+<section class="sec" id="categories"><div class="wrap">
+  <div class="sh"><div><h2>Explore categories</h2><p>Pick a sector to see its stories.</p></div></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:28px;padding-block:40px}
+footer h4{color:var(--ink);font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:var(--mut)}
+footer .end{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:14px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+  <div><a class="brand" href="#"><i><img src="img/oig-logo.png" alt=""></i>OIG Journal</a><p style="margin-top:12px">Stories on operations, supply chains and management from the Operations Interest Group, IIM Lucknow. Each story links to its original source and adds why it matters, the management lesson and a question you could face in an interview.</p></div>
+  <div><h4>Read</h4><ul><li><a href="#latest">Latest stories</a></li><li><a href="#featured">Featured</a></li><li><a href="#categories">Categories</a></li></ul></div>
+  <div><h4>More from OIG</h4><ul><li><a href="https://claude.ai/artifact/EZt44hvcTffLcobk2JDCVm">Throughput newsletter</a></li><li><a href="https://claude.ai/artifact/SGXAmRzDfNQXzoTVR3gstr">OIG Newsroom</a></li></ul></div>
+  <p class="end">Photos are freely licensed from Wikimedia Commons; each story credits its photographer and licence. © Operations Interest Group, IIM Lucknow.</p>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,25,.6)}
+.rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;line-height:1}
+.copy{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;min-height:44px;padding:0 8px}
+.art{max-width:800px;margin:0 auto;padding:clamp(22px,4vw,44px) max(4vw,16px) 60px}
+.art h1{font-size:clamp(30px,4.4vw,48px);margin:14px 0 14px}
+.art .dek{font-size:clamp(17px,1.8vw,19.5px);color:var(--mut);line-height:1.55}
+.art figure{margin:22px 0 28px}
+.art figure .ph{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--soft)}
+.art figcaption{font-size:13.5px;color:var(--mut);margin-top:8px}
+.art figcaption a{color:inherit}
+.art h2{font-size:22px;margin:28px 0 10px}
+.art .body p{font-size:17.5px;line-height:1.7}
+.qbox{background:var(--navy);color:#fff;border-radius:22px;padding:22px 24px;margin-top:30px}
+.qbox h2{margin:0 0 8px;color:var(--orange);font-size:18px}
+.qbox p{margin:0;font-size:18px;line-height:1.55}
+.qbox .an{color:#cdd7ee;font-size:15.5px;margin-top:12px}
+.srcl{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.rel{border-top:1px solid var(--line);margin-top:10px}
+.rel .wrap{padding-block:36px}
+.rel h2{font-size:24px;margin-bottom:18px}
+</style>
+<dialog id="reader" aria-labelledby="rTitle">
+  <div class="rbar"><button class="x" type="button" id="rClose" aria-label="Back to all stories">←</button><span><span id="rCopied" class="meta" hidden>Link copied</span><button class="copy" type="button" id="rCopy">Copy link</button></span></div>
+  <article class="art" id="rArt"></article>
+  <section class="rel"><div class="wrap"><h2 id="rRelH">More stories</h2><div class="grid" id="rRel"></div></div></section>
+</dialog>
+
+<script>
+{
+const SECTORS=[["mfg","Manufacturing","#1d5bff"],["scm","Supply chain & logistics","#0f8a8a"],["auto","Automotive & EV","#7a3cff"],["semi","Semiconductors & electronics","#3a4a70"],["retail","E-commerce & retail","#d9480f"],["energy","Energy & commodities","#a16207"],["strategy","Strategy & M&A","#0b1f4b"],["lead","Leadership & governance","#be185d"],["ai","AI & automation","#2563eb"],["macro","Economy & policy","#15803d"]];
+const SEC=Object.fromEntries(SECTORS.map(s=>[s[0],s]));
+const ICON={mfg:'<path d="M3 20h18M5 20V10l5 3V9l5 3V6l4 2v12"/>',scm:'<path d="M2 6h12v9H2zM14 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',auto:'<path d="M3 15l2-5h14l2 5v3H3zM7 18v2M17 18v2"/><circle cx="7.5" cy="15" r="1"/><circle cx="16.5" cy="15" r="1"/>',semi:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',retail:'<path d="M3 4h2l2.5 11h11L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',energy:'<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',strategy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',lead:'<circle cx="12" cy="7" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>',ai:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 12h3M14 11l3-4M14 13l3 4"/>',macro:'<path d="M3 20h18M5 16l4-5 4 3 6-8"/>'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&/^https:\/\/\S+$/i.test(u);
+const okImg=u=>typeof u==='string'&&/^img\/[a-z0-9-]+\.jpg$/.test(u);
+const day=d=>{const [y,m,dd]=String(d).split('-');return (+dd)+' '+MON[+m-1]+' '+y};
+const wc=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
+const mins=s=>Math.max(1,Math.round(wc([s.short,s.summary,s.why,s.learn,s.question,s.angle].join(' '))/200));
+const sec=s=>SEC[(s.sectors||[]).find(k=>SEC[k])]||SECTORS[6];
+const lab=s=>{const c=sec(s);return `<span class="lab" style="--c:${c[2]}">${esc(c[1])}</span>`};
+const meta=s=>`<div class="meta"><span>${esc(day(s.date))}</span><span>${mins(s)} min read</span><span>${esc(s.region)}</span></div>`;
+const pic=(s,lazy=true)=>okImg(s.img)?`<img src="${esc(s.img)}" alt="${esc(s.imageAlt||'')}"${lazy?' loading="lazy"':''}>`:'';
+const tags=s=>`<div class="tags">${(s.sectors||[]).filter(k=>SEC[k]).map(k=>`<span class="tag">${esc(SEC[k][1])}</span>`).join('')}</div>`;
+const card=s=>`<button type="button" class="card" data-id="${esc(s.id)}"><div class="ph">${pic(s)}${lab(s)}</div>${meta(s)}<h3>${esc(s.title)}</h3><p>${esc(s.short||s.summary)}</p>${tags(s)}</button>`;
+
+let all=[],sector='',q='',month='';
+const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mlab=m=>MONF[+m.slice(5,7)-1]+' '+m.slice(0,4);
+function render(){
+  const ss=[...all].sort((a,b)=>b.date.localeCompare(a.date)||(b.featured?1:0)-(a.featured?1:0));
+  const ft=ss.filter(s=>s.featured);const lead=ft[0]||ss[0];
+  const L=$('lead');L.classList.remove('sk');L.dataset.id=lead.id;L.setAttribute('aria-label','Read: '+lead.title);
+  L.innerHTML=`${pic(lead,false)}<div class="in">${lab(lead)}<h1>${esc(lead.title)}</h1><p>${esc(lead.short||lead.summary)}</p>${meta(lead)}</div>`;
+  const side=ss.filter(s=>s!==lead).filter(s=>s.featured).concat(ss.filter(s=>s!==lead&&!s.featured)).slice(0,2);
+  $('side').innerHTML=side.map(s=>`<button type="button" class="mini" data-id="${esc(s.id)}"><div class="ph">${pic(s,false)}</div><div>${lab(s)}<h3>${esc(s.title)}</h3>${meta(s)}</div></button>`).join('');
+  const n=k=>all.filter(s=>(s.sectors||[]).includes(k)).length;
+  $('chips').innerHTML=`<button type="button" class="chip${sector?'':' on'}" data-k="" aria-pressed="${!sector}">All <b>${all.length}</b></button>`+SECTORS.filter(c=>n(c[0])).map(c=>`<button type="button" class="chip${sector===c[0]?' on':''}" data-k="${c[0]}" aria-pressed="${sector===c[0]}">${esc(c[1])} <b>${n(c[0])}</b></button>`).join('');
+  const ql=q.trim().toLowerCase();
+  const ms=[...new Set(all.map(s=>s.date.slice(0,7)))].sort().reverse();
+  $('months').hidden=ms.length<2;
+  $('months').innerHTML=`<button type="button" data-m="" class="${month?'':'on'}" aria-pressed="${!month}">All months</button>`+ms.map(m=>`<button type="button" data-m="${esc(m)}" class="${month===m?'on':''}" aria-pressed="${month===m}">${esc(mlab(m))}</button>`).join('');
+  const list=ss.filter(s=>(!month||s.date.startsWith(month))&&(!sector||(s.sectors||[]).includes(sector))&&(!ql||[s.title,s.summary,s.why,s.learn,s.question,s.sourceName].join(' ').toLowerCase().includes(ql)));
+  $('count').textContent=list.length===all.length?`${all.length} stories from ${ms.slice().reverse().map(mlab).join(' and ').replace(/ (\d{4}) and (\w+) \1/,' and $2 $1')}`:`${list.length} of ${all.length} stories${month?' from '+mlab(month):''}${sector?' in '+SEC[sector][1]:''}${ql?' matching “'+q.trim()+'”':''}`;
+  $('grid').innerHTML=list.length?list.map(card).join(''):`<div class="none" style="grid-column:1/-1"><h3>No stories match</h3><p>Try another word or category.</p><button class="btn" type="button" id="reset">Show all stories</button></div>`;
+  $('feats').innerHTML=ft.slice(0,3).map(s=>`<button type="button" class="feat" data-id="${esc(s.id)}"><div class="ph">${pic(s)}</div><div class="in">${lab(s)}<h3>${esc(s.title)}</h3>${s.angle?`<p class="ang">${esc(s.angle)}</p>`:''}${meta(s)}</div></button>`).join('');
+  $('cats').innerHTML=SECTORS.map(c=>{const k=n(c[0]);return `<button type="button" class="cat" style="--c:${c[2]}" data-k="${c[0]}"${k?'':' disabled'}><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[c[0]]}</svg></i><span><b>${esc(c[1])}</b><small>${k} ${k===1?'story':'stories'}</small></span></button>`}).join('');
+  $('issue').innerHTML=ss.slice(0,5).map(s=>`<li>${esc(s.title)}</li>`).join('');
+}
+function setSector(k,scroll){sector=k;render();if(scroll)$('latest').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+function openStory(id,push=true){
+  const s=all.find(x=>x.id===id);if(!s)return;
+  const credit=s.imageCredit?(okUrl(s.imageSourceUrl)?`<a href="${esc(s.imageSourceUrl)}">${esc(s.imageCredit)}</a>`:esc(s.imageCredit)):'';
+  const part=(h,t)=>t?`<h2>${h}</h2><p>${esc(t)}</p>`:'';
+  $('rArt').innerHTML=`${lab(s)}<h1 id="rTitle">${esc(s.title)}</h1><p class="dek">${esc(s.short||'')}</p>${meta(s)}${okImg(s.img)?`<figure><div class="ph">${pic(s,false)}</div>${credit?`<figcaption>${credit}</figcaption>`:''}</figure>`:''}<div class="body">${part('What happened',s.summary)}${part('Why it matters',s.why)}${part('The management lesson',s.learn)}</div>${s.question?`<div class="qbox"><h2>Potential interview question</h2><p>${esc(s.question)}</p>${s.angle?`<p class="an">Angle: ${esc(s.angle)}</p>`:''}</div>`:''}<p class="srcl">Source: ${okUrl(s.sourceUrl)?`<a href="${esc(s.sourceUrl)}">${esc(s.sourceName||s.sourceUrl)}</a>`:esc(s.sourceName||'')}</p>`;
+  const k=sec(s)[0];
+  const rel=all.filter(x=>x!==s).sort((a,b)=>((b.sectors||[]).filter(z=>(s.sectors||[]).includes(z)).length-(a.sectors||[]).filter(z=>(s.sectors||[]).includes(z)).length)||b.date.localeCompare(a.date)).slice(0,3);
+  $('rRelH').textContent='More like this';$('rRel').innerHTML=rel.map(card).join('');
+  const d=$('reader');if(!d.open)d.showModal();d.scrollTop=0;$('rCopied').hidden=true;
+  if(push){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+}
+function closeStory(){const d=$('reader');if(d.open)d.close()}
+$('reader').addEventListener('close',()=>{if(/^#\d{4}-\d{2}-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+$('rClose').addEventListener('click',closeStory);
+$('rCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('rCopied').hidden=false}catch(e){$('rCopied').textContent='Copy the address from your browser bar';$('rCopied').hidden=false}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-id]');if(b){openStory(b.dataset.id);return}
+  const c=e.target.closest('.chip');if(c){setSector(c.dataset.k);return}
+  const t=e.target.closest('.cat');if(t&&!t.disabled){setSector(t.dataset.k,true);return}
+  const mb=e.target.closest('#months button');if(mb){month=mb.dataset.m;render();return}
+  if(e.target.id==='reset'){q='';$('q').value='';month='';setSector('')}
+});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value;render();if(q.trim()&&scrollY<$('latest').offsetTop-120)$('latest').scrollIntoView()},180)});
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(/^\d{4}-\d{2}-[a-z0-9-]+$/.test(h)&&all.some(s=>s.id===h))openStory(h,false);else if(!h)closeStory()}
+addEventListener('hashchange',fromHash);
+
+fetch('stories.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(arr=>{
+  all=(Array.isArray(arr)?arr:[]).filter(s=>s&&s.id&&s.title&&/^\d{4}-\d{2}-\d{2}$/.test(s.date||''));
+  if(!all.length)throw 0;render();fromHash();
+}).catch(()=>{$('count').textContent='The stories could not load right now. Please refresh the page.';$('lead').classList.remove('sk')});
+}
+</script>
+</body>
+</html>
